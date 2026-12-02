@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_09_25_080000) do
+ActiveRecord::Schema[7.2].define(version: 2026_10_16_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -70,7 +70,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_25_080000) do
     t.string "payment_link"
     t.string "payment_link_uuid"
     t.string "payment_link_provider"
+    t.string "reference_number"
     t.index ["payment_link_uuid"], name: "index_invoices_on_payment_link_uuid", unique: true
+    t.index ["reference_number"], name: "index_invoices_on_reference_number", unique: true, where: "(reference_number IS NOT NULL)"
     t.index ["status"], name: "index_invoices_on_status"
   end
 
