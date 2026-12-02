@@ -31,7 +31,7 @@ gem 'importmap-rails'
 gem 'sprockets-rails'
 gem 'pg_search'
 gem "pagy", "~> 9.4"
-gem 'simpleidn', '0.2.3'
+gem 'simpleidn', '0.3.0'
 gem 'faraday'
 gem 'dry-initializer', '~> 3.2.0'
 gem 'dry-validation'
@@ -42,7 +42,7 @@ gem "apipie-rails", "~> 1.5.1"
 gem 'omniauth', '>=2.0.0'
 gem 'omniauth-rails_csrf_protection'
 gem 'omniauth-tara', github: 'internetee/omniauth-tara'
-gem 'i18n-tasks', '~> 1.1.0'
+gem 'i18n-tasks', '~> 1.2.1'
 gem 'uri', '>= 1.0.4'
 gem 'syslog'
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
@@ -69,7 +69,6 @@ group :test do
   gem 'selenium-webdriver'
 
   gem 'simplecov', '0.22.0', require: false
-  gem 'webdrivers'
   gem 'webmock'
   gem 'database_cleaner'
   gem 'database_cleaner-active_record'
