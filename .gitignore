@@ -54,6 +54,6 @@ vendor/gems
 .specstory/
 Dockerfile.dev.v2
 
-.repowise/
 /docs
+.repowise
 
