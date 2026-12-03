@@ -6,7 +6,7 @@ ruby '3.4.10'
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails', branch: 'main'
 gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
 gem 'pg', '~> 1.7'
-gem 'puma', '~> 7.2.2'
+gem 'puma', '~> 7.2.4'
 gem 'redis', '~> 5.4'
 gem 'bcrypt', '~> 3.1.22'
 gem 'bootsnap', '>= 1.4.4', require: false
