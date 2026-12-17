@@ -83,7 +83,8 @@ class InvoicePdfGenerator
       @vat_amount = node['TotalVAT'].to_d
       @total = subtotal + vat_amount
     end
-    @vat_rate = invoice.vat_rate || (subtotal.zero? ? 0 : (vat_amount / subtotal * 100).round(1))
+    # EIS VAT rates are whole percents; per-line rounding skews the ratio (1.94 / 8.06 = 24.07%)
+    @vat_rate = invoice.vat_rate || (subtotal.zero? ? 0 : (vat_amount / subtotal * 100).round)
   end
 
   def load_billing_invoice

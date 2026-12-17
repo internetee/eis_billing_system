@@ -87,6 +87,14 @@ RSpec.describe InvoicePdfGenerator do
       expect(document.css('tfoot td').map(&:text)).to eq(["16,12\u00a0€", "3,88\u00a0€", "20,00\u00a0€"])
     end
 
+    it 'derives a whole VAT percent from rounded Directo amounts without a stored rate' do
+      invoice.update!(directo_data: directo_data.sub('TotalWoVAT="1250.50"', 'TotalWoVAT="8.06"')
+                                               .sub('TotalVAT="300.12"', 'TotalVAT="1.94"'))
+
+      expect(document.css('tfoot th').map(&:text).map(&:strip)).to include('VAT 24.0%')
+      expect(document.css('tfoot td').map(&:text)).to eq(["8,06\u00a0€", "1,94\u00a0€", "10,00\u00a0€"])
+    end
+
     context 'with prepayment XML without totals' do
       let(:directo_invoice) do
         <<~XML
