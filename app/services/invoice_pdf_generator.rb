@@ -73,10 +73,17 @@ class InvoicePdfGenerator
       { description: line['ProductName'], unit: line['Unit'], quantity: line['Quantity'],
         price: price, total: price * line['Quantity'].to_d }
     end
-    @subtotal = node['TotalWoVAT'].to_d
-    @vat_amount = node['TotalVAT'].to_d
-    @vat_rate = subtotal.zero? ? 0 : (vat_amount / subtotal * 100).round(1)
-    @total = subtotal + vat_amount
+    if node['TotalWoVAT'].nil?
+      # Prepayment XML carries no totals.
+      @subtotal = items.sum { |item| item[:total] }
+      @total = invoice.transaction_amount.to_d
+      @vat_amount = invoice.vat_amount || total - subtotal
+    else
+      @subtotal = node['TotalWoVAT'].to_d
+      @vat_amount = node['TotalVAT'].to_d
+      @total = subtotal + vat_amount
+    end
+    @vat_rate = invoice.vat_rate || (subtotal.zero? ? 0 : (vat_amount / subtotal * 100).round(1))
   end
 
   def load_billing_invoice
@@ -88,7 +95,13 @@ class InvoicePdfGenerator
     }
     @currency_code = 'EUR'
     @total = invoice.transaction_amount.to_d
+    if invoice.vat_amount.present?
+      @vat_amount = invoice.vat_amount
+      @vat_rate = invoice.vat_rate
+      @subtotal = total - vat_amount
+    end
+    line_total = subtotal || total
     @items = [{ description: invoice.description.presence || "Invoice #{invoice.invoice_number}",
-                quantity: 1, price: total, total: total }]
+                quantity: 1, price: line_total, total: line_total }]
   end
 end
