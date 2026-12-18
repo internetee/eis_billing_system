@@ -12,6 +12,8 @@ class InvoiceInstanceGenerator
     Invoice.create!(invoice_number: params[:invoice_number].to_s,
                     initiator: params[:custom_field2].to_s,
                     transaction_amount: params[:transaction_amount].to_s,
+                    vat_rate: params[:vat_rate].presence,
+                    vat_amount: params[:vat_amount].presence,
                     description:,
                     due_date: LinkpayExpiry.parse_date(params[:due_date]),
                     reference_number: invoice_reference_number(params),

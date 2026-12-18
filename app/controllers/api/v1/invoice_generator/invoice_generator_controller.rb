@@ -31,6 +31,8 @@ module Api
         param :transaction_amount, String, required: true, desc: <<~HERE
           The total amount to be paid
         HERE
+        param :vat_rate, String, required: false, desc: 'VAT rate in percent'
+        param :vat_amount, String, required: false, desc: 'VAT amount in EUR'
         param :reference_number, String, required: false
         param :order_reference, String, required: true, desc: <<~HERE
           This is the description of the account. As a rule, the account number is indicated here

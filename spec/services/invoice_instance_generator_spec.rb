@@ -14,6 +14,28 @@ RSpec.describe InvoiceInstanceGenerator do
       expect(invoice.initiator).to eq('registry')
       expect(invoice.invoice_number.to_s).to eq('100')
       expect(invoice.description).to eq('reload balance')
+      expect(invoice.vat_rate).to be_nil
+      expect(invoice.vat_amount).to be_nil
+    end
+
+    it 'stores VAT rate and amount' do
+      invoice = described_class.create(params: {
+        invoice_number: '106', custom_field2: 'business_registry', transaction_amount: '20.00',
+        vat_rate: '24.0', vat_amount: '3.88'
+      })
+
+      expect(invoice.reload.vat_rate).to eq(BigDecimal('24.0'))
+      expect(invoice.vat_amount).to eq(BigDecimal('3.88'))
+    end
+
+    it 'stores nil VAT fields when blank' do
+      invoice = described_class.create(params: {
+        invoice_number: '107', custom_field2: 'registry', transaction_amount: '10.00',
+        vat_rate: ' ', vat_amount: ''
+      })
+
+      expect(invoice.reload.vat_rate).to be_nil
+      expect(invoice.vat_amount).to be_nil
     end
 
     it 'creates auction_deposit affiliation when provided' do

@@ -79,6 +79,56 @@ RSpec.describe InvoicePdfGenerator do
       )
     end
 
+    it 'prefers the stored VAT rate over the rate derived from rounded Directo amounts' do
+      invoice.update!(vat_rate: '24.0', directo_data: directo_data.sub('TotalWoVAT="1250.50"', 'TotalWoVAT="16.12"')
+                                                                .sub('TotalVAT="300.12"', 'TotalVAT="3.88"'))
+
+      expect(document.css('tfoot th').map(&:text).map(&:strip)).to include('VAT 24.0%')
+      expect(document.css('tfoot td').map(&:text)).to eq(["16,12\u00a0€", "3,88\u00a0€", "20,00\u00a0€"])
+    end
+
+    it 'derives a whole VAT percent from rounded Directo amounts without a stored rate' do
+      invoice.update!(directo_data: directo_data.sub('TotalWoVAT="1250.50"', 'TotalWoVAT="8.06"')
+                                               .sub('TotalVAT="300.12"', 'TotalVAT="1.94"'))
+
+      expect(document.css('tfoot th').map(&:text).map(&:strip)).to include('VAT 24.0%')
+      expect(document.css('tfoot td').map(&:text)).to eq(["8,06\u00a0€", "1,94\u00a0€", "10,00\u00a0€"])
+    end
+
+    context 'with prepayment XML without totals' do
+      let(:directo_invoice) do
+        <<~XML
+          <invoice Number="26000123" InvoiceDate="2026-10-01" CustomerCode="12345678"
+                   Destination="EE" VATregNo="EE123456789" Language="en" Currency="EUR"
+                   SalesAgent="agent" TransactionDate="2026-10-01" PaymentTerm="prepayment">
+            <line ProductID="deposit" ProductName="Deposit" Quantity="1" UnitPriceWoVAT="100.00" VATCode="1"/>
+          </invoice>
+        XML
+      end
+
+      before { invoice.update!(transaction_amount: '124.00') }
+
+      it 'derives totals and VAT from the line and billing total' do
+        expect(document.css('tbody tr td').map(&:text)).to eq(['Deposit', '', '1', '100,00', '100,00 EUR'])
+        expect(document.css('tfoot th').map(&:text).map(&:strip)).to include('Subtotal', 'VAT 24.0%', 'Total')
+        expect(document.css('tfoot td').map(&:text)).to eq(["100,00\u00a0€", "24,00\u00a0€", "124,00\u00a0€"])
+      end
+
+      it 'renders stored VAT values' do
+        invoice.update!(vat_rate: '24.0', vat_amount: '24.00')
+
+        expect(document.css('tfoot th').map(&:text).map(&:strip)).to include('VAT 24.0%')
+        expect(document.css('tfoot td').map(&:text)).to eq(["100,00\u00a0€", "24,00\u00a0€", "124,00\u00a0€"])
+      end
+
+      it 'prefers stored VAT values over derived values' do
+        invoice.update!(vat_rate: '23.0', vat_amount: '23.00')
+
+        expect(document.css('tfoot th').map(&:text).map(&:strip)).to include('VAT 23.0%')
+        expect(document.css('tfoot td').map(&:text)).to eq(["100,00\u00a0€", "23,00\u00a0€", "124,00\u00a0€"])
+      end
+    end
+
     it 'handles a zero Directo subtotal without dividing by zero' do
       invoice.update!(directo_data: directo_data.sub('TotalWoVAT="1250.50"', 'TotalWoVAT="0"')
                                                .sub('TotalVAT="300.12"', 'TotalVAT="0"'))
@@ -129,6 +179,16 @@ RSpec.describe InvoicePdfGenerator do
         expect(document.css('tfoot').text).to include('Total')
         expect(document.css('tfoot').text).not_to include('Subtotal', 'VAT')
         expect(document.css('tfoot td').map(&:text)).to eq(["42,50\u00a0€"])
+      end
+
+      it 'renders stored VAT and a net item price' do
+        invoice.update!(transaction_amount: '20.00', vat_rate: '24.0', vat_amount: '3.88')
+
+        expect(document.css('tbody tr td').map(&:text)).to eq(
+          ['Registry services', '', '1', '16,12', '16,12 EUR']
+        )
+        expect(document.css('tfoot th').map(&:text).map(&:strip)).to include('Subtotal', 'VAT 24.0%', 'Total')
+        expect(document.css('tfoot td').map(&:text)).to eq(["16,12\u00a0€", "3,88\u00a0€", "20,00\u00a0€"])
       end
 
       it 'falls back to the Everypay email when the Linkpay email is blank' do
