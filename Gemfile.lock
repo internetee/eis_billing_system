@@ -9,7 +9,7 @@ GIT
 
 GIT
   remote: https://github.com/internetee/e_invoice.git
-  revision: 0930cadeb00ed3d1e13d80065a6c743e374e14bc
+  revision: b10c1b30f0487c2c4182c6656b1843813968dc2c
   branch: master
   specs:
     e_invoice (0.1.5)
@@ -19,7 +19,7 @@ GIT
 
 GIT
   remote: https://github.com/internetee/lhv.git
-  revision: f1e383152dffbe00b10328abc5a2eefcf6c58dfd
+  revision: 9ce6aef44df75f0fbcab411205609763b74eb1d7
   branch: master
   specs:
     lhv (0.1.0)
@@ -28,7 +28,7 @@ GIT
 
 GIT
   remote: https://github.com/internetee/omniauth-tara.git
-  revision: d7babe56fe666739a0aca4bc94ddc8629641d220
+  revision: 984d36868089ba6196b91ba61ab2d8c5b6d67a93
   specs:
     omniauth-tara (0.7.1)
       omniauth (>= 1.9, < 3)
@@ -38,7 +38,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     abbrev (0.1.2)
-    action_text-trix (2.1.19)
+    action_text-trix (2.1.21)
       railties
     actioncable (8.1.4.1)
       actionpack (= 8.1.4.1)
@@ -130,7 +130,7 @@ GEM
     bcrypt (3.1.22)
     bigdecimal (4.1.3)
     bindata (2.5.0)
-    bootsnap (1.26.2)
+    bootsnap (1.27.1)
       msgpack (~> 1.5)
     brakeman (6.2.2)
       racc
@@ -163,7 +163,7 @@ GEM
     crack (1.0.1)
       bigdecimal
       rexml
-    crass (1.0.8)
+    crass (1.0.10)
     database_cleaner (2.1.0)
       database_cleaner-active_record (>= 2, < 3)
     database_cleaner-active_record (2.2.2)
@@ -172,7 +172,6 @@ GEM
     database_cleaner-core (2.1.0)
     date (3.7.1)
     diff-lcs (1.6.2)
-    docile (1.4.1)
     drb (2.2.3)
     dry-configurable (1.4.0)
       dry-core (~> 1.0)
@@ -283,7 +282,7 @@ GEM
       bindata
       faraday (~> 2.0)
       faraday-follow_redirects
-    jwt (2.10.3)
+    jwt (2.10.4)
       base64
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
@@ -331,15 +330,15 @@ GEM
       logger
     nio4r (2.7.5)
     nkf (0.2.0)
-    nokogiri (1.19.7)
+    nokogiri (1.20.0)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-linux-gnu)
+    nokogiri (1.20.0-x86_64-linux-gnu)
       racc (~> 1.4)
     nori (2.7.1)
       bigdecimal
     observer (0.1.2)
-    omniauth (2.4.2)
+    omniauth (2.4.3)
       hashie (>= 3.5.2)
       logger
       rack (>= 2.2.8)
@@ -347,10 +346,9 @@ GEM
     omniauth-rails_csrf_protection (1.0.2)
       actionpack (>= 4.2)
       omniauth (~> 2.0)
-    openid_connect (2.3.0)
+    openid_connect (2.5.0)
       activemodel
       attr_required (>= 1.0.0)
-      email_validator
       faraday (~> 2.0)
       faraday-follow_redirects
       json-jwt (>= 1.16)
@@ -441,7 +439,7 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
@@ -492,8 +490,8 @@ GEM
       rubocop (>= 1.89.0, < 2.0)
       rubocop-ast (>= 1.44.0, < 2.0)
     ruby-progressbar (1.13.0)
-    rubyzip (3.7.0)
-    savon (2.17.5)
+    rubyzip (3.10.1)
+    savon (2.18.1)
       akami (~> 1.2)
       builder (>= 2.1.2)
       gyoku (~> 1.2)
@@ -508,12 +506,8 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
-    simplecov (0.22.0)
-      docile (~> 1.1)
-      simplecov-html (~> 0.11)
-      simplecov_json_formatter (~> 0.1)
-    simplecov-html (0.13.2)
-    simplecov_json_formatter (0.1.4)
+    simplecov (1.4.0)
+      prism (>= 1.5, < 3)
     simpleidn (0.3.0)
     sprockets (4.4.1)
       concurrent-ruby (~> 1.1)
@@ -604,6 +598,7 @@ DEPENDENCIES
   dry-initializer (~> 3.2.0)
   dry-validation
   e_invoice!
+  email_validator
   factory_bot_rails
   faker
   faraday
@@ -633,7 +628,7 @@ DEPENDENCIES
   rspec-rails
   rubocop-rails
   selenium-webdriver
-  simplecov (= 0.22.0)
+  simplecov (~> 1.4)
   simpleidn (= 0.3.0)
   sprockets-rails
   strong_migrations
