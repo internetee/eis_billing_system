@@ -36,6 +36,16 @@ RSpec.describe 'Api::V1::InvoiceGenerator::InvoiceGeneratorController', type: :r
       expect(json['everypay_link']).to be_present
     end
 
+    it 'stores VAT sent with the invoice request' do
+      allow(EverypayLinkGenerator).to receive(:create).and_return('https://pay.example/h?')
+      post '/api/v1/invoice_generator/invoice_generator',
+           params: params.merge(vat_rate: '24.0', vat_amount: '1.94'), headers: auth_headers
+
+      expect(response).to have_http_status(:created)
+      expect(Invoice.last.vat_rate).to eq(BigDecimal('24.0'))
+      expect(Invoice.last.vat_amount).to eq(BigDecimal('1.94'))
+    end
+
     it 'handles errors gracefully (logs and returns 204 with empty body)' do
       allow(InvoiceInstanceGenerator).to receive(:create).and_raise(StandardError.new('boom'))
       

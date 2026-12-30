@@ -43,6 +43,7 @@ base_eeid: "http://eeid:3000"
 auction_update_payment_url: "http://auction_center:3000/eis_billing/payment_status"
 eeid_update_payment_url: "http://eeid:3000/eis_billing/payment_status"
 registry_update_payment_url: "http://registry:3000/eis_billing/payment_status"
+business_registry_payment_url: "http://registry:3000/eis_billing/business_registry_payment"
 
 everypay_key: ""
 linkpay_prefix: 'https://igw-demo.every-pay.com/lp'
@@ -50,6 +51,15 @@ linkpay_token: ''
 api_username: ''
 everypay_base: https://igw-demo.every-pay.com/api/v4
 account_name: ''
+
+# Montonio payment links (used for auction invoices, which need an expiring link).
+# Sandbox: https://sandbox-stargate.montonio.com/api
+# Production: https://stargate.montonio.com/api
+montonio_base: 'https://sandbox-stargate.montonio.com/api'
+montonio_access_key: ''
+montonio_secret_key: ''
+# Publicly reachable url of this application's Montonio webhook
+montonio_notification_url: 'https://eis_billing_system.test/api/v1/callback_handler/montonio'
 
 timeout_is_sec: '3'
 
@@ -63,6 +73,7 @@ directo_invoice_url: 'https://domain/ddddd.asp'
 
 secret_access_word: ''
 secret_word: ''
+billing_secret: 'change-me'
 
 e_invoice_provider_test_mode: 'true'
 
