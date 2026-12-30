@@ -70,7 +70,7 @@ group :test do
   gem 'faker'
   gem 'selenium-webdriver'
 
-  gem 'simplecov', '0.22.0', require: false
+  gem 'simplecov', '~> 1.4', require: false
   gem 'webmock'
   gem 'database_cleaner'
   gem 'database_cleaner-active_record'
