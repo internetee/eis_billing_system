@@ -125,11 +125,11 @@ GEM
       actionpack (>= 5.0)
       activesupport (>= 5.0)
     ast (2.4.3)
-    attr_required (1.0.1)
+    attr_required (1.0.2)
     base64 (0.3.0)
     bcrypt (3.1.22)
-    bigdecimal (4.1.3)
-    bindata (2.5.0)
+    bigdecimal (4.1.4)
+    bindata (3.0.1)
     bootsnap (1.27.1)
       msgpack (~> 1.5)
     brakeman (6.2.2)
@@ -172,7 +172,7 @@ GEM
     database_cleaner-core (2.1.0)
     date (3.7.1)
     diff-lcs (1.6.2)
-    drb (2.2.3)
+    drb (2.3.2)
     dry-configurable (1.4.0)
       dry-core (~> 1.0)
       zeitwerk (~> 2.6)
@@ -223,7 +223,7 @@ GEM
       faraday-net_http (>= 2.0, < 3.6)
       json
       logger
-    faraday-follow_redirects (0.3.0)
+    faraday-follow_redirects (0.5.0)
       faraday (>= 1, < 3)
     faraday-net_http (3.5.0)
       net-http (~> 0.5)
@@ -237,7 +237,7 @@ GEM
       builder (>= 2.1.2)
       rexml (~> 3.0)
     hashdiff (1.3.0)
-    hashie (6.0.0)
+    hashie (6.1.0)
       logger
     highline (3.1.2)
       reline
@@ -275,7 +275,7 @@ GEM
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
     json (3.3.2)
-    json-jwt (1.16.6)
+    json-jwt (1.17.2)
       activesupport (>= 4.2)
       aes_key_wrap
       base64
@@ -379,7 +379,7 @@ GEM
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
-    rack-oauth2 (2.2.0)
+    rack-oauth2 (2.3.0)
       activesupport
       attr_required
       faraday (~> 2.0)
@@ -490,7 +490,7 @@ GEM
       rubocop (>= 1.89.0, < 2.0)
       rubocop-ast (>= 1.44.0, < 2.0)
     ruby-progressbar (1.13.0)
-    rubyzip (3.10.1)
+    rubyzip (3.10.2)
     savon (2.18.1)
       akami (~> 1.2)
       builder (>= 2.1.2)
@@ -528,7 +528,7 @@ GEM
       railties (>= 6.0.0)
     strong_migrations (2.8.0)
       activerecord (>= 7.2)
-    swd (2.0.2)
+    swd (2.0.3)
       activesupport (>= 3)
       attr_required (>= 0.0.5)
       faraday (~> 2.0)
