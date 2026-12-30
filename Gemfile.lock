@@ -9,7 +9,7 @@ GIT
 
 GIT
   remote: https://github.com/internetee/e_invoice.git
-  revision: 0930cadeb00ed3d1e13d80065a6c743e374e14bc
+  revision: b10c1b30f0487c2c4182c6656b1843813968dc2c
   branch: master
   specs:
     e_invoice (0.1.5)
