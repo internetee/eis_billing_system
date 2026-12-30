@@ -209,6 +209,8 @@ GEM
       dry-initializer (~> 3.2)
       dry-schema (~> 1.14)
       zeitwerk (~> 2.6)
+    email_validator (2.2.4)
+      activemodel
     erb (6.0.7)
     erubi (1.13.1)
     factory_bot (6.6.0)
@@ -601,6 +603,7 @@ DEPENDENCIES
   dry-initializer (~> 3.2.0)
   dry-validation
   e_invoice!
+  email_validator
   factory_bot_rails
   faker
   faraday
