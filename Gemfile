@@ -41,6 +41,8 @@ gem 'net-pop', require: false
 gem "apipie-rails", "~> 1.5.1"
 gem 'omniauth', '>=2.0.0'
 gem 'omniauth-rails_csrf_protection'
+# omniauth-tara validates emails with this gem but does not declare it; openid_connect >= 2.5 stopped pulling it in
+gem 'email_validator', require: 'email_validator/strict'
 gem 'omniauth-tara', github: 'internetee/omniauth-tara'
 gem 'i18n-tasks', '~> 1.2.1'
 gem 'uri', '>= 1.0.4'
