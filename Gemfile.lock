@@ -359,7 +359,10 @@ GEM
       validate_url
       webfinger (~> 2.0)
     ostruct (0.6.3)
-    pagy (9.4.0)
+    pagy (43.9.1)
+      json
+      uri
+      yaml
     parallel (2.2.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
@@ -574,6 +577,7 @@ GEM
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.2.0)
     wkhtmltopdf-binary (0.12.6.10)
+    yaml (0.4.0)
     zeitwerk (2.8.4)
 
 PLATFORMS
@@ -618,7 +622,7 @@ DEPENDENCIES
   omniauth (>= 2.0.0)
   omniauth-rails_csrf_protection
   omniauth-tara!
-  pagy (~> 9.4)
+  pagy (~> 43.0)
   pdfkit
   pg (~> 1.7)
   pg_search
