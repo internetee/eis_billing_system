@@ -44,7 +44,7 @@ gem 'omniauth-rails_csrf_protection'
 # omniauth-tara validates emails with this gem but does not declare it; openid_connect >= 2.5 stopped pulling it in
 gem 'email_validator', require: 'email_validator/strict'
 gem 'omniauth-tara', github: 'internetee/omniauth-tara'
-gem 'i18n-tasks', '~> 1.2.1'
+gem 'i18n-tasks', '~> 1.3.0'
 gem 'uri', '>= 1.0.4'
 gem 'syslog'
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
