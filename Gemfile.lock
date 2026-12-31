@@ -452,7 +452,7 @@ GEM
     regexp_parser (2.13.1)
     reline (0.8.0)
       io-console (~> 0.9)
-    rexml (3.4.7)
+    rexml (3.5.3)
     rspec-core (3.13.6)
       rspec-support (~> 3.13.0)
     rspec-expectations (3.13.5)
@@ -625,7 +625,7 @@ DEPENDENCIES
   puma (~> 7.2.4)
   rails (~> 8.1.4, >= 8.1.4.1)
   redis (~> 5.4)
-  rexml (~> 3.4.7)
+  rexml (~> 3.5.3)
   rspec-rails
   rubocop-rails
   selenium-webdriver

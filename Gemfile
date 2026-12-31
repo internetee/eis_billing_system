@@ -10,7 +10,7 @@ gem 'puma', '~> 7.2.4'
 gem 'redis', '~> 5.4'
 gem 'bcrypt', '~> 3.1.22'
 gem 'bootsnap', '>= 1.4.4', require: false
-gem 'rexml', '~> 3.4.7'
+gem 'rexml', '~> 3.5.3'
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 gem 'wkhtmltopdf-binary'
 gem 'pdfkit'
